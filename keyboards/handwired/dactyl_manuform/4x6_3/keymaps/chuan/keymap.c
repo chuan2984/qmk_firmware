@@ -134,11 +134,6 @@ combo_t key_combos[] = {[QW_CAPWORD]   = COMBO(qw_combo, CW_TOGG),
                         [ER_GT]        = COMBO(er_gt, KC_GT),
                         [ZX_LEADER]    = COMBO(zx_leader, LEADER)};
 
-void persistent_default_layer_set(uint16_t default_layer) {
-    eeconfig_update_default_layer(default_layer);
-    default_layer_set(default_layer);
-}
-
 void keyboard_post_init_user(void) {
     rgb_layers_init();
 }
