@@ -37,4 +37,5 @@ SRC += features/tap_dance.c
 SRC += features/num_word.c
 SRC += plugins/leader.c
 SRC += features/leader.c
+SRC += features/sounds.c
 

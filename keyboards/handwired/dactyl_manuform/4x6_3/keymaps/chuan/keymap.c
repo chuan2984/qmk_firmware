@@ -8,6 +8,7 @@
 #include "features/vim_mode.h"
 #include "features/num_word.h"
 #include "features/leader.h"
+#include "features/sounds.h"
 #include QMK_KEYBOARD_H
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -15,7 +16,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
     bool vim_passthrough = process_vim_mode(keycode, record);
-    sync_vim_rgb();
+    sync_vim_state();
     if (!vim_passthrough) {
         return false;
     }
@@ -32,6 +33,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             return false;
         case LEADER:
             start_leading();
+            play_sound(SND_LEADER_START);
             return false;
         default:
             return true;
@@ -162,5 +164,20 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     if (!layer_state_cmp(state, _GAMING)) {
         state &= ~((layer_state_t)1 << _GAMING_FN);
     }
+
+    // Gaming off takes fn with it, so only play the gaming sound in that case
+    static layer_state_t prev_state = 0;
+    layer_state_t        changed    = state ^ prev_state;
+    if (changed & ((layer_state_t)1 << _GAMING)) {
+        play_sound(layer_state_cmp(state, _GAMING) ? SND_GAMING_ON : SND_GAMING_OFF);
+    } else if (changed & ((layer_state_t)1 << _GAMING_FN)) {
+        play_sound(layer_state_cmp(state, _GAMING_FN) ? SND_GAMING_FN_ON : SND_GAMING_FN_OFF);
+    }
+    prev_state = state;
+
     return rgb_layers_update(state);
+}
+
+void caps_word_set_user(bool active) {
+    play_sound(active ? SND_CAPS_WORD_ON : SND_CAPS_WORD_OFF);
 }

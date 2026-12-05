@@ -1,0 +1,24 @@
+#pragma once
+
+enum sound {
+    SND_GAMING_ON,
+    SND_GAMING_OFF,
+    SND_GAMING_FN_ON,
+    SND_GAMING_FN_OFF,
+    SND_NUMBER_ON,
+    SND_NUMBER_OFF,
+    SND_SYMBOL_ON,
+    SND_SYMBOL_OFF,
+    SND_LEADER_START,
+    SND_LEADER_FAIL,
+    SND_ONESHOT_VIM_ON,
+    SND_ONESHOT_VIM_OFF,
+    SND_VIM_ON,
+    SND_VIM_OFF,
+    SND_NUM_WORD_ON,
+    SND_NUM_WORD_OFF,
+    SND_CAPS_WORD_ON,
+    SND_CAPS_WORD_OFF,
+};
+
+void play_sound(enum sound sound);

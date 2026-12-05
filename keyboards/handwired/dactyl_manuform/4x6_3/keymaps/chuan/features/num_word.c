@@ -2,6 +2,7 @@
 #include "layers.h"
 #include "num_word.h"
 #include "keycodes.h"
+#include "sounds.h"
 
 static uint16_t num_word_timer;
 static bool     _num_word_enabled = false;
@@ -21,6 +22,7 @@ void enable_num_word(void) {
 
 void disable_num_word(void) {
     _num_word_enabled = false;
+    play_sound(SND_NUM_WORD_OFF);
     layer_off(_NUMBER);
 }
 
@@ -44,6 +46,7 @@ void process_num_word_activation(const keyrecord_t *record) {
             timer_elapsed(num_word_timer) < get_tapping_term(NUM_WORD, (keyrecord_t *)record)) {
             // Tapping enables NUMWORD
             _num_word_enabled = true;
+            play_sound(SND_NUM_WORD_ON);
         } else {
             // Holding turns off NUM when released
             layer_off(_NUMBER);
@@ -60,6 +63,7 @@ bool process_num_word(uint16_t keycode, const keyrecord_t *record) {
     // Something else (e.g. releasing LT(_NUMBER, ...)) turned the layer off, resync
     if (!layer_state_is(_NUMBER)) {
         _num_word_enabled = false;
+        play_sound(SND_NUM_WORD_OFF);
         return true;
     }
 
