@@ -57,16 +57,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌─────┬──────┬──────┬─────────┬──────┬──────┐               ┌─────┬──────┬──────┬──────┬──────┬─────┐
 //    │     │      │      │         │      │      │               │     │  j   │  k   │      │      │     │
 //    ├─────┼──────┼──────┼─────────┼──────┼──────┤               ├─────┼──────┼──────┼──────┼──────┼─────┤
-//    │     │ kp_6 │ kp_4 │  kp_0   │ kp_2 │ bspc │               │ del │ kp_3 │ kp_1 │ kp_5 │ kp_7 │     │
+//    │     │  6   │  4   │    0    │  2   │ bspc │               │ del │  3   │  1   │  5   │  7   │     │
 //    ├─────┼──────┼──────┼─────────┼──────┼──────┤               ├─────┼──────┼──────┼──────┼──────┼─────┤
-//    │     │      │      │ LSFT(g) │ kp_8 │      │               │     │ kp_9 │      │      │      │     │
+//    │     │      │      │ LSFT(g) │  8   │      │               │     │  9   │      │      │      │     │
 //    └─────┴──────┼──────┼─────────┼──────┼──────┼─────┐   ┌─────┼─────┼──────┼──────┼──────┼──────┴─────┘
 //                 │      │         │      │      │     │   │     │     │      │      │      │
 //                 └──────┴─────────┴──────┴──────┴─────┘   └─────┴─────┴──────┴──────┴──────┘
 [_NUMBER] = LAYOUT_4x6_3(
   KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS    , KC_TRNS , KC_TRNS ,                         KC_TRNS , KC_J    , KC_K    , KC_TRNS , KC_TRNS , KC_TRNS,
-  KC_TRNS , KC_P6   , KC_P4   , KC_P0      , KC_P2   , KC_BSPC ,                         KC_DEL  , KC_P3   , KC_P1   , KC_P5   , KC_P7   , KC_TRNS,
-  KC_TRNS , KC_TRNS , KC_TRNS , LSFT(KC_G) , KC_P8   , KC_TRNS ,                         KC_TRNS , KC_P9   , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_TRNS , KC_6    , KC_4    , KC_0       , KC_2    , KC_BSPC ,                         KC_DEL  , KC_3    , KC_1    , KC_5    , KC_7    , KC_TRNS,
+  KC_TRNS , KC_TRNS , KC_TRNS , LSFT(KC_G) , KC_8    , KC_TRNS ,                         KC_TRNS , KC_9    , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
                       KC_TRNS , KC_TRNS    , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS
 ),
 

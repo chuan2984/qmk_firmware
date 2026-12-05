@@ -73,16 +73,16 @@ bool process_num_word(uint16_t keycode, const keyrecord_t *record) {
             keycode = keycode & 0xFF;
     }
     switch (keycode) {
-        case KC_P0:
-        case KC_P1:
-        case KC_P2:
-        case KC_P3:
-        case KC_P4:
-        case KC_P5:
-        case KC_P6:
-        case KC_P7:
-        case KC_P8:
-        case KC_P9:
+        case KC_0:
+        case KC_1:
+        case KC_2:
+        case KC_3:
+        case KC_4:
+        case KC_5:
+        case KC_6:
+        case KC_7:
+        case KC_8:
+        case KC_9:
         case KC_PERC:
         case KC_COMM:
         case KC_DOT:
