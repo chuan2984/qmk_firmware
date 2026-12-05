@@ -14,6 +14,12 @@ void *leader_toggles_func(uint16_t keycode) {
             layer_invert(_SYMBOL);
             play_sound(layer_state_is(_SYMBOL) ? SND_SYMBOL_ON : SND_SYMBOL_OFF);
             return NULL;
+#ifdef AUDIO_ENABLE
+        case KC_A:
+            // plays its own on/off sound
+            audio_toggle();
+            return NULL;
+#endif
         case KC_G:
             // sound comes from layer_state_set_user
             layer_invert(_GAMING);
