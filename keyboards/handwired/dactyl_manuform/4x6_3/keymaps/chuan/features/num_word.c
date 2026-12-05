@@ -5,6 +5,10 @@
 
 static uint16_t num_word_timer;
 static bool     _num_word_enabled = false;
+// Set when another key is pressed while NUM_WORD is held, so the hold is not mistaken for a tap
+static bool     other_key_pressed = false;
+// Set when a press turned NUM_WORD off, so the matching release does nothing
+static bool     ignore_release = false;
 
 bool num_word_enabled(void) {
     return _num_word_enabled;
@@ -22,10 +26,22 @@ void disable_num_word(void) {
 
 void process_num_word_activation(const keyrecord_t *record) {
     if (record->event.pressed) {
+        if (_num_word_enabled) {
+            // Tapping again turns NUMWORD off
+            disable_num_word();
+            ignore_release = true;
+            return;
+        }
         layer_on(_NUMBER);
-        num_word_timer = timer_read();
+        num_word_timer    = timer_read();
+        other_key_pressed = false;
     } else {
-        if (timer_elapsed(num_word_timer) < TAPPING_TERM) {
+        if (ignore_release) {
+            ignore_release = false;
+            return;
+        }
+        if (!other_key_pressed &&
+            timer_elapsed(num_word_timer) < get_tapping_term(NUM_WORD, (keyrecord_t *)record)) {
             // Tapping enables NUMWORD
             _num_word_enabled = true;
         } else {
@@ -36,7 +52,16 @@ void process_num_word_activation(const keyrecord_t *record) {
 }
 
 bool process_num_word(uint16_t keycode, const keyrecord_t *record) {
+    if (keycode == NUM_WORD) return true;
+    if (record->event.pressed) other_key_pressed = true;
+
     if (!_num_word_enabled) return true;
+
+    // Something else (e.g. releasing LT(_NUMBER, ...)) turned the layer off, resync
+    if (!layer_state_is(_NUMBER)) {
+        _num_word_enabled = false;
+        return true;
+    }
 
     switch (keycode) {
         case QK_MOD_TAP ... QK_MOD_TAP_MAX:
