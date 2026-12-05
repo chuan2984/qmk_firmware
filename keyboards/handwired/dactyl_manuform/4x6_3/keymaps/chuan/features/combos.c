@@ -74,7 +74,9 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
         case WE_LT:
             return 60;
         case ER_GT:
-            return 40;
+            return 25;
+        case UI_LBRC:
+            return 30;
         case ZX_LEADER:
             return 300;
         case DOTSLSH_DEL:
