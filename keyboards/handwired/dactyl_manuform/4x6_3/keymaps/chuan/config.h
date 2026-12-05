@@ -35,7 +35,7 @@
 #define VIM_DOT_REPEAT
 #define VIM_W_BEGINNING_OF_WORD
 // #define VIM_NUMBERED_JUMPS
-// #define ONESHOT_VIM
+#define ONESHOT_VIM
 #define VIM_FOR_MAC
 
 #define COMBO_TERM_PER_COMBO

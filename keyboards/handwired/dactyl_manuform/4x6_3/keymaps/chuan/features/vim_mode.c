@@ -34,11 +34,24 @@ void sync_vim_rgb(void) {
     }
 }
 
+static uint16_t vim_timer;
+
+// Tap: oneshot vim, hold: full vim, either one turns vim off if it is already on
 void process_vim_activation(const keyrecord_t *record) {
     if (record->event.pressed) {
-        toggle_vim_mode();
-        sync_vim_rgb();
+        vim_timer = timer_read();
+        return;
     }
+
+    if (vim_mode_enabled()) {
+        // also clears the oneshot flag, so a later full vim isn't ended like a oneshot
+        stop_oneshot_vim();
+    } else if (timer_elapsed(vim_timer) < get_tapping_term(VIM, (keyrecord_t *)record)) {
+        start_oneshot_vim();
+    } else {
+        enable_vim_mode();
+    }
+    sync_vim_rgb();
 }
 
 void insert_mode_user(void) {
