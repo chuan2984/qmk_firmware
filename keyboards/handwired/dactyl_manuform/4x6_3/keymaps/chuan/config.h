@@ -46,3 +46,7 @@
 #define AUDIO_PIN C6
 // Saves space, we only use audio for our own sound cues
 #define NO_MUSIC_MODE
+
+// No physical locking caps lock switch, saves space
+#undef LOCKING_SUPPORT_ENABLE
+#undef LOCKING_RESYNC_ENABLE
