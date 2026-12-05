@@ -70,20 +70,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                       KC_TRNS , KC_TRNS    , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS
 ),
 
-//    ┌──────┬─────┬─────┬─────┬─────┬──────┐                ┌─────┬─────┬─────┬─────┬─────┬─────┐
-//    │      │     │     │     │     │      │                │     │     │     │     │     │     │
-//    ├──────┼─────┼─────┼─────┼─────┼──────┤                ├─────┼─────┼─────┼─────┼─────┼─────┤
-//    │      │  a  │  s  │  d  │  f  │      │                │     │  j  │  k  │  l  │  ;  │     │
-//    ├──────┼─────┼─────┼─────┼─────┼──────┤                ├─────┼─────┼─────┼─────┼─────┼─────┤
-//    │ lsft │     │     │     │     │      │                │     │     │     │     │     │     │
-//    └──────┴─────┼─────┼─────┼─────┼──────┼──────┐   ┌─────┼─────┼─────┼─────┼─────┼─────┴─────┘
-//                 │     │     │     │ lctl │ lalt │   │     │     │     │     │     │
-//                 └─────┴─────┴─────┴──────┴──────┘   └─────┴─────┴─────┴─────┴─────┘
+//    ┌──────┬─────┬─────┬──────┬──────┬─────┐                ┌──────┬─────┬─────┬─────┬─────┬─────┐
+//    │      │     │     │      │      │     │                │      │     │     │     │     │     │
+//    ├──────┼─────┼─────┼──────┼──────┼─────┤                ├──────┼─────┼─────┼─────┼─────┼─────┤
+//    │      │  a  │  s  │  d   │  f   │     │                │      │  j  │  k  │  l  │  ;  │     │
+//    ├──────┼─────┼─────┼──────┼──────┼─────┤                ├──────┼─────┼─────┼─────┼─────┼─────┤
+//    │ lsft │     │     │      │      │     │                │      │     │     │     │     │     │
+//    └──────┴─────┼─────┼──────┼──────┼─────┼──────┐   ┌─────┼──────┼─────┼─────┼─────┼─────┴─────┘
+//                 │     │      │ bspc │ lctl│  FN  │   │lalt │ ent  │ spc │     │     │
+//                 └─────┴──────┴──────┴─────┴──────┘   └─────┴──────┴─────┴─────┴─────┘
+//    FN = TG(_GAMING_FN)
 [_GAMING] = LAYOUT_4x6_3(
   KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                         KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
   KC_TRNS , KC_A    , KC_S    , KC_D    , KC_F    , KC_TRNS ,                         KC_TRNS , KC_J    , KC_K    , KC_L    , KC_SCLN , KC_TRNS,
   KC_LSFT , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                         KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
-                      KC_TRNS , KC_TRNS , KC_TRNS , KC_LCTL , KC_LALT ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS
+                      KC_TRNS , KC_TRNS , KC_BSPC , KC_LCTL , TG(_GAMING_FN) ,     KC_LALT , KC_ENT  , KC_SPC  , KC_TRNS , KC_TRNS
+),
+
+//    ┌─────┬─────┬─────┬─────┬─────┬─────┐               ┌─────┬─────┬─────┬─────┬─────┬─────────────┐
+//    │  `  │  1  │  2  │  3  │  4  │  5  │               │  6  │  7  │  8  │  9  │  0  │ TG(_GAMING) │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤               ├─────┼─────┼─────┼─────┼─────┼─────────────┤
+//    │     │ f1  │ f2  │ f3  │ f4  │ f5  │               │ f6  │ f7  │ f8  │ f9  │ f10 │      -      │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤               ├─────┼─────┼─────┼─────┼─────┼─────────────┤
+//    │     │ f11 │ f12 │     │     │     │               │     │     │     │     │  =  │             │
+//    └─────┴─────┼─────┼─────┼─────┼─────┼─────┐   ┌─────┼─────┼─────┼─────┼─────┼─────┴─────────────┘
+//                │     │     │     │     │     │   │     │     │     │     │     │
+//                └─────┴─────┴─────┴─────┴─────┘   └─────┴─────┴─────┴─────┴─────┘
+[_GAMING_FN] = LAYOUT_4x6_3(
+  KC_GRV  , KC_1    , KC_2    , KC_3    , KC_4    , KC_5    ,                         KC_6    , KC_7    , KC_8    , KC_9    , KC_0    , TG(_GAMING),
+  KC_TRNS , KC_F1   , KC_F2   , KC_F3   , KC_F4   , KC_F5   ,                         KC_F6   , KC_F7   , KC_F8   , KC_F9   , KC_F10  , KC_MINS,
+  KC_TRNS , KC_F11  , KC_F12  , KC_TRNS , KC_TRNS , KC_TRNS ,                         KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_EQL  , KC_TRNS,
+                      KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS
 ),
 
 //    ┌─────┬───┬─────┬─────┬─────┬─────┐               ┌─────┬─────┬─────┬─────┬───┬─────┐
@@ -139,5 +156,9 @@ void keyboard_post_init_user(void) {
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
+    // The gaming fn layer only makes sense on top of gaming
+    if (!layer_state_cmp(state, _GAMING)) {
+        state &= ~((layer_state_t)1 << _GAMING_FN);
+    }
     return rgb_layers_update(state);
 }

@@ -5,6 +5,7 @@ enum custom_layers {
     _GAMING,
     _SYMBOL,
     _NUMBER,
+    _GAMING_FN,
     _VIM_INSERT,
     _VIM_NORM,
     _VIM_VISUAL,

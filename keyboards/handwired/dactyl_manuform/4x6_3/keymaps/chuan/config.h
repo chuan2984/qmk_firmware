@@ -39,3 +39,5 @@
 #define VIM_FOR_MAC
 
 #define COMBO_TERM_PER_COMBO
+
+#define RGBLIGHT_MAX_LAYERS 9
