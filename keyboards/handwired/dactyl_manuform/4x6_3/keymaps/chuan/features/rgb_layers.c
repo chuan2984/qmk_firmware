@@ -5,7 +5,7 @@
 
 const rgblight_segment_t PROGMEM chuan_0_layer[]  = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_LUNA});
 const rgblight_segment_t PROGMEM gaming_1_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_RED});
-const rgblight_segment_t PROGMEM symbol_2_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_ORANGE});
+const rgblight_segment_t PROGMEM symbol_2_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_WHITE});
 const rgblight_segment_t PROGMEM number_3_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_YELLOW});
 const rgblight_segment_t PROGMEM gaming_fn_4_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_GREEN});
 const rgblight_segment_t PROGMEM vim_insert_5_layer[] = RGBLIGHT_LAYER_SEGMENTS({0, 16, HSV_CYAN});
