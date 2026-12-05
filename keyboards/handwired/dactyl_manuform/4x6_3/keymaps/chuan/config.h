@@ -41,3 +41,6 @@
 #define COMBO_TERM_PER_COMBO
 
 #define RGBLIGHT_MAX_LAYERS 9
+
+// Passive piezo between C6 (Pro Micro pin 5) and GND
+#define AUDIO_PIN C6
