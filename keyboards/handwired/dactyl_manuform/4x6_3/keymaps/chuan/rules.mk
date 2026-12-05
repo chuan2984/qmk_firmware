@@ -20,7 +20,7 @@ COMBO_ENABLE = yes                  # Enable combo/chording
 REPEAT_KEY_ENABLE = yes             # Enable repeat and reverse repeat
 
 # Saves memory
-EXTRAFLAGS += -flto
+LTO_ENABLE = yes
 VERBOSE = no
 DEBUG_MATRIX_SCAN_RATE  = no
 DEBUG_MATRIX = no
