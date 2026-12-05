@@ -44,3 +44,5 @@
 
 // Passive piezo between C6 (Pro Micro pin 5) and GND
 #define AUDIO_PIN C6
+// Saves space, we only use audio for our own sound cues
+#define NO_MUSIC_MODE
