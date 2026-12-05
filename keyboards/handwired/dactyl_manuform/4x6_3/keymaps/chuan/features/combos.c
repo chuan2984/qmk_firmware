@@ -40,22 +40,22 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
     return true;
 }
 
-static uint32_t last_combo_pressed = 0;
+// Tracked per combo so another combo firing in between doesn't skew the tap check
+static uint32_t jk_pressed_at = 0;
+static uint32_t kl_pressed_at = 0;
 
 // https://github.com/stasmarkin/sm_voyager_keymap/blob/cf9dd93dcab8d8069c005abb973441f5b6c7609d/sm/sm_voyager_combo.h#L524*/
 // This is copied from the above link t work with sm_td
 void process_combo_event(uint16_t combo_index, bool pressed) {
     switch (combo_index) {
         case JK_LPRN:
-            handle_jk_combo(pressed, last_combo_pressed);
+            if (pressed) jk_pressed_at = timer_read32();
+            handle_jk_combo(pressed, jk_pressed_at);
             break;
         case KL_RPRN:
-            handle_kl_combo(pressed, last_combo_pressed);
+            if (pressed) kl_pressed_at = timer_read32();
+            handle_kl_combo(pressed, kl_pressed_at);
             break;
-    }
-
-    if (pressed) {
-        last_combo_pressed = timer_read32();
     }
 }
 
