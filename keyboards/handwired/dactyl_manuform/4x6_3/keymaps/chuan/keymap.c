@@ -14,7 +14,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (!process_leader(keycode, record)) {
         return false;
     }
-    if (!process_vim_mode(keycode, record)) {
+    bool vim_passthrough = process_vim_mode(keycode, record);
+    sync_vim_rgb();
+    if (!vim_passthrough) {
         return false;
     }
     if (!process_num_word(keycode, record)) {

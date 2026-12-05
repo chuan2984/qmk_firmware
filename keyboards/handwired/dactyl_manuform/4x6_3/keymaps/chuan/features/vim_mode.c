@@ -27,10 +27,17 @@ void set_vim_rgb_layer(uint8_t layer) {
     }
 }
 
+// qmk-vim can turn itself off without telling us, so clear the vim lights when it does
+void sync_vim_rgb(void) {
+    if (!vim_mode_enabled()) {
+        set_rgb_layer(_NULL);
+    }
+}
+
 void process_vim_activation(const keyrecord_t *record) {
     if (record->event.pressed) {
         toggle_vim_mode();
-        set_vim_rgb_layer(_NULL);
+        sync_vim_rgb();
     }
 }
 
