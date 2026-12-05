@@ -28,3 +28,6 @@
 [submodule "keyboards/handwired/dactyl_manuform/5x6_5/keymaps/chuan/qmk-vim"]
 	path = keyboards/handwired/dactyl_manuform/5x6_5/keymaps/chuan/qmk-vim
 	url = https://github.com/andrewjrae/qmk-vim.git
+[submodule "keyboards/handwired/dactyl_manuform/4x6_3/keymaps/chuan/qmk-vim"]
+	path = keyboards/handwired/dactyl_manuform/4x6_3/keymaps/chuan/qmk-vim
+	url = https://github.com/andrewjrae/qmk-vim.git
