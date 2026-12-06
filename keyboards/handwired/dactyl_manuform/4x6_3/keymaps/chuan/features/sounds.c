@@ -6,17 +6,17 @@
 // Songs live in RAM (8 bytes per note), keep them short.
 // Small shared vocabulary, the lights tell which mode:
 //   rise = on, fall = off, item get = waiting, low = error, blip = word mode, zelda = gaming / full vim
-static float on_song[][2]         = SONG(E__NOTE(_C6), MUSICAL_NOTE(_G6, 8 + SOUND_TAIL));
+static float on_song[][2]         = SONG(E__NOTE(_C6), E__NOTE(_G6));
 static float off_song[][2]        = SONG(E__NOTE(_G6), E__NOTE(_C6));
 // Zelda "item get" style rise, waiting for the next key
 static float waiting_song[][2]    = SONG(S__NOTE(_A5), S__NOTE(_AS5), S__NOTE(_B5), E__NOTE(_C6));
 static float error_song[][2]      = SONG(E__NOTE(_C4), Q__NOTE(_B3));
 static float word_blip_song[][2]  = SONG(E__NOTE(_E6));
 // Opening of Zelda's lullaby
-static float lullaby_song[][2]    = SONG(Q__NOTE(_B5), E__NOTE(_D6), MUSICAL_NOTE(_A5, 16 + SOUND_TAIL));
+static float lullaby_song[][2]    = SONG(Q__NOTE(_B5), E__NOTE(_D6), Q__NOTE(_A5));
 // Zelda "puzzle solved"
 static float gaming_on_song[][2]  = SONG(S__NOTE(_G6), S__NOTE(_FS6), S__NOTE(_DS6), S__NOTE(_A5),
-                                         S__NOTE(_GS5), S__NOTE(_E6), S__NOTE(_GS6), MUSICAL_NOTE(_C7, 16 + SOUND_TAIL));
+                                         S__NOTE(_GS5), S__NOTE(_E6), S__NOTE(_GS6), Q__NOTE(_C7));
 static float gaming_off_song[][2] = SONG(S__NOTE(_C7), S__NOTE(_GS6), S__NOTE(_E6), Q__NOTE(_GS5));
 
 void play_sound(enum sound sound) {
