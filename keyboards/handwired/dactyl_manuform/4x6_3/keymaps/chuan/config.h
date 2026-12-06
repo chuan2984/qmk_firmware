@@ -44,6 +44,9 @@
 
 // Passive piezo between C6 (Pro Micro pin 5) and GND
 #define AUDIO_PIN C6
+// Mute toggle (leader t a) uses the same on/off cues as everything else
+#define AUDIO_ON_SONG SONG(E__NOTE(_C6), E__NOTE(_G6))
+#define AUDIO_OFF_SONG SONG(E__NOTE(_G6), E__NOTE(_C6))
 // Saves space, we only use audio for our own sound cues
 #define NO_MUSIC_MODE
 
