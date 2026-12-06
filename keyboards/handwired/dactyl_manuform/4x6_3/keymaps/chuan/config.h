@@ -44,8 +44,10 @@
 
 // Passive piezo between C6 (Pro Micro pin 5) and GND
 #define AUDIO_PIN C6
+// Extra length for the last note of "on" style cues, 64 = ~500ms at the default tempo of 120
+#define SOUND_TAIL 64
 // Mute toggle (leader t a) uses the same on/off cues as everything else
-#define AUDIO_ON_SONG SONG(E__NOTE(_C6), E__NOTE(_G6))
+#define AUDIO_ON_SONG SONG(E__NOTE(_C6), MUSICAL_NOTE(_G6, 8 + SOUND_TAIL))
 #define AUDIO_OFF_SONG SONG(E__NOTE(_G6), E__NOTE(_C6))
 // Saves space, we only use audio for our own sound cues
 #define NO_MUSIC_MODE
